@@ -1,0 +1,67 @@
+LocalProxy Quick Start
+
+You only need these commands.
+
+1. First start
+
+cd localproxy-ubuntu
+chmod +x localproxy-*.sh
+./launchers/linux/localproxy-start.sh
+
+Open browser:
+http://127.0.0.1:15721
+
+
+2. Normal start
+
+./launchers/linux/localproxy-start.sh
+
+
+3. Check running status
+
+./launchers/linux/localproxy-status.sh
+
+
+4. View logs
+
+Keep watching logs:
+./launchers/linux/localproxy-logs.sh
+
+Open log folder:
+./launchers/linux/localproxy-open-logs.sh
+
+Main log files:
+data/logs.jsonl
+data/localproxy.out.log
+data/localproxy.err.log
+
+
+5. Stop
+
+./launchers/linux/localproxy-stop.sh
+
+
+6. Delete cleanly
+
+./launchers/linux/localproxy-uninstall.sh
+
+If you want full deletion too:
+delete the whole project folder after uninstall.
+
+
+7. Most-used commands
+
+Start:
+./launchers/linux/localproxy-start.sh
+
+Status:
+./launchers/linux/localproxy-status.sh
+
+Logs:
+./launchers/linux/localproxy-logs.sh
+
+Stop:
+./launchers/linux/localproxy-stop.sh
+
+Delete:
+./launchers/linux/localproxy-uninstall.sh

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+data/
+release/
+vm-logs/
+scripts/vm-config.local.json
+*.log

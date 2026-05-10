@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LocalProxy 管理面板</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="brand-mark">LocalProxy</p>
+          <h1>本地代理配置</h1>
+          <p class="brand-copy">把 Provider 配好后，就能直接给本地工具使用。</p>
+        </div>
+
+        <nav class="nav" aria-label="主导航">
+          <button type="button" class="nav-link active" data-view="config">配置</button>
+          <button type="button" class="nav-link" data-view="logs">日志</button>
+        </nav>
+
+        <section class="status-panel">
+          <div class="status-row">
+            <span>运行状态</span>
+            <strong id="health-text">加载中</strong>
+          </div>
+          <div class="status-row">
+            <span>当前 Provider</span>
+            <strong id="provider-text">-</strong>
+          </div>
+          <div class="status-row">
+            <span>代理端口</span>
+            <strong id="port-text">-</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <section class="view active" id="view-config">
+          <section class="card intro-card">
+            <div>
+              <p class="eyebrow">配置</p>
+              <h2>先保存配置，再测试连接</h2>
+              <p class="muted">
+                页面只保留最常用配置。接口未完全落地时，会优先保留已有字段，方便后端继续接入。
+              </p>
+            </div>
+            <div id="tips" class="tips"></div>
+          </section>
+
+          <section class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Provider</p>
+                <h2>连接设置</h2>
+              </div>
+              <div id="result-box" class="result-box" aria-live="polite">保存、测试和复制结果会显示在这里。</div>
+            </div>
+
+            <form id="config-form" class="form-grid">
+              <label>
+                <span>Provider</span>
+                <select id="activeProvider" name="activeProvider"></select>
+              </label>
+
+              <label>
+                <span>端口</span>
+                <input id="serverPort" name="serverPort" type="number" min="1" max="65535" />
+              </label>
+
+              <label class="full">
+                <span>URL</span>
+                <input id="baseUrl" name="baseUrl" type="text" placeholder="https://api.example.com/v1" />
+              </label>
+
+              <label class="full">
+                <span>Key</span>
+                <input id="apiKey" name="apiKey" type="password" placeholder="请输入 API Key" />
+              </label>
+
+              <label class="full">
+                <span>Model</span>
+                <input id="defaultModel" name="defaultModel" type="text" placeholder="例如：gpt-4.1-mini" />
+              </label>
+
+              <div class="button-row full">
+                <button type="submit" class="primary">保存配置</button>
+                <button type="button" id="test-btn">测试连接</button>
+                <button type="button" id="save-test-btn">保存并测试</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">导出</p>
+                <h2>给 cc-switch 的配置片段</h2>
+              </div>
+              <p class="muted small">优先展示双段导出内容：`auth.json` 和 `config.toml`。</p>
+            </div>
+
+            <div class="export-grid">
+              <article class="export-block">
+                <div class="export-head">
+                  <strong>auth.json</strong>
+                  <button type="button" class="copy-btn" id="copy-auth" data-target="auth-snippet">复制</button>
+                </div>
+                <pre id="auth-snippet"></pre>
+              </article>
+
+              <article class="export-block">
+                <div class="export-head">
+                  <strong>config.toml</strong>
+                  <button type="button" class="copy-btn" id="copy-config" data-target="config-snippet">复制</button>
+                </div>
+                <pre id="config-snippet"></pre>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-logs">
+          <section class="card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">日志</p>
+                <h2>日志与报错</h2>
+                <p class="muted">这里统一展示运行日志、错误信息和可能的排查提示。</p>
+              </div>
+              <div class="button-row">
+                <button type="button" id="refresh-logs">刷新日志</button>
+                <button type="button" id="clear-logs">清空日志</button>
+              </div>
+            </div>
+            <div id="logs" class="logs" aria-live="polite"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

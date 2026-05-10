@@ -1,0 +1,83 @@
+LocalProxy Windows Quick Start
+
+You only need these files:
+
+launchers\windows\win-start.bat
+launchers\windows\win-status.bat
+launchers\windows\win-logs.bat
+launchers\windows\win-doctor.bat
+launchers\windows\win-smoke-test.bat
+launchers\windows\win-collect-logs.bat
+launchers\windows\win-stop.bat
+launchers\windows\win-uninstall.bat
+
+
+1. First start
+
+Double click:
+launchers\windows\win-start.bat
+
+It will:
+- install dependencies
+- build project
+- start service
+- open browser
+
+
+2. Open panel
+
+If browser did not open, open this manually:
+http://127.0.0.1:15721
+
+
+3. Check status
+
+Double click:
+launchers\windows\win-status.bat
+
+
+4. View logs
+
+Double click:
+launchers\windows\win-logs.bat
+
+Important log files:
+data\logs.jsonl
+data\localproxy.out.log
+data\localproxy.err.log
+
+
+5. Diagnose
+
+Double click:
+launchers\windows\win-doctor.bat
+
+
+6. Smoke test
+
+Double click:
+launchers\windows\win-smoke-test.bat
+
+
+7. Collect logs
+
+Double click:
+launchers\windows\win-collect-logs.bat
+
+It creates:
+data\localproxy-logs-YYYYMMDD-HHMMSS.zip
+
+
+8. Stop
+
+Double click:
+launchers\windows\win-stop.bat
+
+
+9. Delete cleanly
+
+Double click:
+launchers\windows\win-uninstall.bat
+
+If you want full deletion too:
+delete the whole project folder after uninstall.

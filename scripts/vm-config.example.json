@@ -1,0 +1,9 @@
+{
+  "vmrunPath": "D:\\Study_RuanJian\\VMware 16\\vmrun.exe",
+  "vmxPath": "D:\\Study_Tools\\Win10\\Windows 10 x64.vmx",
+  "guestUsername": "YOUR_WINDOWS_USERNAME",
+  "guestPassword": "YOUR_WINDOWS_PASSWORD",
+  "guestWorkDir": "C:\\LocalProxyTest",
+  "releaseZip": "__AUTO_WINDOWS_RELEASE_ZIP__",
+  "hostLogDir": "__AUTO_HOST_LOG_DIR__"
+}
